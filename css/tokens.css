@@ -1,0 +1,45 @@
+/* ==========================================================
+   PegaFija · Design tokens
+   Colores y medidas tomados del wireframe de Figma (hoja "BOTONES")
+   ========================================================== */
+:root {
+  /* Marca */
+  --navy: #00196d;
+  --blue: #0077b6;
+  --teal: #0196c7;
+  --sky: #90e0ef;
+  --ice: #caf0f8;
+  --ice-strong: #a5f3fc;
+  --info: #a9d6ff;
+  --chip: #c6d6ee;
+
+  /* Neutros */
+  --ink: #111318;
+  --black: #000;
+  --graphite: #444;
+  --muted: #667085;
+  --placeholder: #8db5c8;
+  --line: #c9cbd1;
+  --track: #c4c4c4;
+  --white: #fff;
+
+  /* Estados */
+  --star: #f6b400;
+  --orange: #f28a0f;
+  --danger: #e53025;
+  --ok: #14a44d;
+
+  /* Forma */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --r-pill: 999px;
+
+  /* Tipografía */
+  --font: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout */
+  --app-w: 420px;
+  --pad: 20px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

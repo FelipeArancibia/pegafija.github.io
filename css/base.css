@@ -1,0 +1,95 @@
+/* ==========================================================
+   Base · reset, layout general (marco del teléfono) y tipografía
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--ink);
+  background: #14161b;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Layout general ---------- */
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 24px;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: var(--app-w);
+  height: min(880px, calc(100dvh - 48px));
+  background: var(--white);
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 8px #23262e;
+  isolation: isolate;
+}
+
+/* En móviles la app ocupa toda la pantalla (sin marco) */
+@media (max-width: 520px) {
+  body { background: var(--white); }
+  .shell { padding: 0; }
+  .app {
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ---------- Vista (una pantalla) ---------- */
+.view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  animation: view-in .32s var(--ease) both;
+}
+@keyframes view-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Tipografía ---------- */
+.t-title   { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.t-h2      { font-size: 19px; font-weight: 600; }
+.t-h3      { font-size: 16px; font-weight: 600; }
+.t-sub     { font-size: 13px; color: var(--muted); }
+.t-small   { font-size: 12px; color: var(--muted); }
+.t-center  { text-align: center; }
+.t-link    { color: var(--navy); font-weight: 600; font-size: 13px; text-decoration: none; }
+.t-link:hover { text-decoration: underline; }
+
+.divider { height: 1px; background: var(--line); border: 0; margin: 14px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

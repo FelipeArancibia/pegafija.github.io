@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#00196d" />
+  <title>PegaFija</title>
+  <meta name="description" content="PegaFija · Encuentra técnicos verificados cerca de ti, con seguro y pago protegido." />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+  <link rel="stylesheet" href="css/mejoras.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Mapa de pantallas (solo visible en escritorio) -->
+    <aside class="index-panel" id="index-panel" aria-label="Mapa de pantallas"></aside>
+
+    <!-- App -->
+    <main class="app" id="app" aria-live="polite"></main>
+  </div>
+
+  <!-- Mapa real (Leaflet + teselas de OpenStreetMap/CARTO, requiere internet) -->
+  <script src="vendor/leaflet.js"></script>
+
+  <!-- Núcleo -->
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/router.js"></script>
+
+  <!-- Pantallas (una por flujo) -->
+  <script src="js/screens/inicio.js"></script>
+  <script src="js/screens/cliente-registro.js"></script>
+  <script src="js/screens/cliente.js"></script>
+  <script src="js/screens/cliente-servicio.js"></script>
+  <script src="js/screens/tecnico.js"></script>
+  <script src="js/screens/portafolio.js"></script>
+  <script src="js/screens/perfil.js"></script>
+
+  <script src="js/screens/mejoras.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
